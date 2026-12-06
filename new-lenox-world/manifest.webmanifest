@@ -1,0 +1,29 @@
+{
+ "name": "New Lenox World (demo)",
+ "short_name": "NL World",
+ "description": "A tiny storybook planet that flies into a 3D miniature of the Village of New Lenox, IL. Unofficial demo.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#05061a",
+ "theme_color": "#05061a",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

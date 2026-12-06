@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkyTracker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SkyTracker">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="%%ICON180%%">
+<link rel="icon" href="%%ICON180%%">
+%%MANIFEST_LINK%%
+<style>
+%%CSS%%
+</style>
+</head>
+<body>
+<div id="app">
+  <video id="cam" playsinline muted autoplay></video>
+
+  <section id="v-sky" class="view on">
+    <canvas id="skycv"></canvas>
+    <div id="skyhud">
+      <div id="hdg"><span id="hdgNum">---°</span><span id="hdgDir">N</span><span id="hdgAlt">ALT +0°</span></div>
+      <div id="hudr"><div id="skymode" class="chip" role="button">TOUCH</div><div id="calpill" class="chip pill" role="button" style="display:none">COMPASS</div><div id="upnow" class="chip strong" role="button">UP NOW ▴</div><div id="detailbtn" class="chip" role="button">ALL DETAILS</div></div>
+    </div>
+    <canvas id="cstrip"></canvas>
+    <div id="zoomctl"><button id="zin" aria-label="Zoom in">+</button><div id="zval">65°</div><button id="zout" aria-label="Zoom out">−</button></div>
+    <div id="alignbar"></div>
+    <div id="findbar"></div>
+    <div id="enable" class="overlay">
+      <div class="enbox">
+        <div class="eyebrow">SKY COMPASS</div>
+        <h1>Point your phone at the sky</h1>
+        <p id="enmsg">Gyro &amp; compass mode shows the stars, planets, ISS, Tiangong and Starlink exactly where they are in the direction you're facing.</p>
+        <button id="enbtn" class="btn big">ENABLE MOTION &amp; COMPASS</button>
+        <button id="enskip" class="btn ghost">USE TOUCH ONLY</button>
+        <p id="ensec" class="warn"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-map" class="view">
+    <canvas id="mapcv"></canvas>
+    <div id="mapctl">
+      <button class="chip" data-m="world">WORLD</button>
+      <button class="chip" data-m="home">HOME</button>
+      <button class="chip" data-m="iss">ISS</button>
+      <button class="chip" data-m="css">CSS</button>
+    </div>
+  </section>
+
+  <section id="v-passes" class="view scroll"><div class="pad" id="passes"></div></section>
+  <section id="v-launch" class="view scroll"><div class="pad" id="launches"></div></section>
+  <section id="v-more" class="view scroll"><div class="pad" id="more"></div></section>
+
+  <header id="top">
+    <div class="logo">SKY<b>TRACKER</b></div>
+    <div id="clockchip" class="chip" role="button"><span id="clockTxt">--:--</span></div>
+    <div class="grow"></div>
+    <div id="agepill" class="chip" role="button">DATA …</div>
+    <button id="layersBtn" class="icon" aria-label="Layers"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></button>
+    <button id="nightBtn" class="icon" aria-label="Night mode"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+  </header>
+
+  <div id="card" class="sheet"></div>
+  <div id="sheet-layers" class="sheet tall"></div>
+  <div id="sheet-time" class="sheet"></div>
+  <div id="sheet-now" class="sheet tall"></div>
+  <div id="sheet-cal" class="sheet tall"></div>
+  <div id="toast"></div>
+
+  <nav id="tabbar">
+    <button data-t="sky" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4"/></svg><span>SKY</span></button>
+    <button data-t="map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/></svg><span>MAP</span></button>
+    <button data-t="passes"><svg viewBox="0 0 24 24"><path d="M3 18C7 6 17 6 21 18"/><circle cx="12" cy="8.3" r="1.6"/></svg><span>PASSES</span></button>
+    <button data-t="launch"><svg viewBox="0 0 24 24"><path d="M12 2.5c3 2.5 4 6 4 10l-2 3h-4l-2-3c0-4 1-7.500 4-10Z"/><path d="M10 15.500 8 20M14 15.500l2 4.500M12 9.500v.1"/></svg><span>LAUNCH</span></button>
+    <button data-t="more"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>MORE</span></button>
+  </nav>
+</div>
+<div id="redveil"></div>
+
+<script>%%VENDOR%%</script>
+<script>%%ASTRO%%</script>
+<script>
+window.__BUILD = '%%BUILD%%';
+window.__SKYDATA = %%SKYDATA%%;
+window.__BAKED = %%TLES%%;
+window.__BAKED_LAUNCH = %%LAUNCH%%;
+</script>
+<script>
+%%APP%%
+</script>
+</body>
+</html>

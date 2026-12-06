@@ -1,0 +1,10 @@
+import { twoline2satrec } from '../node_modules/satellite.js/dist/io.js';
+import { propagate, gstime } from '../node_modules/satellite.js/dist/propagation.js';
+import { sgp4 } from '../node_modules/satellite.js/dist/propagation/sgp4.js';
+import { eciToGeodetic, eciToEcf, ecfToLookAngles, geodeticToEcf, degreesLat, degreesLong } from '../node_modules/satellite.js/dist/transforms.js';
+import { jday } from '../node_modules/satellite.js/dist/ext.js';
+window.satellite = { twoline2satrec, propagate, sgp4, gstime, eciToGeodetic, eciToEcf, ecfToLookAngles, geodeticToEcf, degreesLat, degreesLong, jday };
+const Model = require('geomagnetism/lib/model.js');
+const wmm = require('geomagnetism/data/wmm-2025.json');
+const _m = new Model(wmm);
+window.WMMDecl = function(lat, lon, date){ return _m.getTimedModel(date||new Date(), false).point([lat, lon]).decl; };
